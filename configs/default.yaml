@@ -1,0 +1,42 @@
+# Default configuration for LSTM stock return prediction
+data:
+  period: "5y"
+  interval: "1d"
+  universe: "jp30"  # TOPIX Core30-like universe
+
+features:
+  window_size: 60
+  indicators:
+    - return_1d
+    - sma_ratio_5
+    - sma_ratio_10
+    - sma_ratio_20
+    - sma_ratio_60
+    - rsi_14
+    - macd
+    - macd_signal
+    - macd_hist
+    - bb_pct
+    - atr_ratio
+    - vol_ratio
+
+model:
+  type: "lstm"
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.3
+  use_sectors: true
+  sector_embed_dim: 4
+
+training:
+  epochs: 30
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.00001
+
+backtest:
+  n_splits: 5
+  min_train_ratio: 0.7
+  gap: 1
+  fee_bps: 10
+  slippage_bps: 5

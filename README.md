@@ -4,7 +4,9 @@
 
 ## Overview
 
-Automated reproduction and validation of the paper above.
+LSTM-based model for predicting next-day stock return direction (up/down) on Japanese equities.
+Uses daily OHLCV data with technical indicators, trained via walk-forward validation.
+
 See [CLAUDE.md](CLAUDE.md) for implementation instructions and phase plan.
 
 ## Setup
@@ -14,9 +16,43 @@ pip install -e ".[dev]"
 pytest tests/
 ```
 
+## Usage
+
+Run the full pipeline (data fetch → indicators → LSTM training → walk-forward backtest):
+
+```bash
+python3 -m src.pipeline
+```
+
+This will:
+1. Fetch 5 years of daily OHLCV data for 30 Japanese stocks from the ARF Data API
+2. Compute 12 technical indicators (RSI, MACD, Bollinger Bands, etc.)
+3. Build 60-day sliding windows for LSTM input
+4. Run walk-forward validation with LSTM retraining per fold
+5. Save metrics to `reports/cycle_2/metrics.json`
+
 ## Data
 
-Data is fetched from the ARF Data API at runtime. Do not commit data files.
+- Data is fetched from the ARF Data API at runtime and cached locally in `data/`
+- 30 liquid Japanese stocks (TOPIX Core30-like universe)
+- Do not commit data files
+
+## Model Architecture
+
+- 2-layer LSTM (hidden=64) with sector embeddings
+- Dense layers (32 → 1) with dropout (0.3)
+- Binary classification: next-day return sign
+- Walk-forward validation with transaction costs (10 bps fee + 5 bps slippage)
+
+## Cycle 2 Results
+
+| Metric | Value |
+|--------|-------|
+| Gross Sharpe | 0.67 |
+| Net Sharpe | 0.38 |
+| Annual Return | 7.6% |
+| Hit Rate | 51.7% |
+| Walk-Forward Windows | 4/4 positive |
 
 ## Reports
 

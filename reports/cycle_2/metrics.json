@@ -1,0 +1,51 @@
+{
+  "sharpeRatio": 0.6737,
+  "annualReturn": 0.0763,
+  "maxDrawdown": -0.8892,
+  "hitRate": 0.517,
+  "totalTrades": 5628,
+  "transactionCosts": {
+    "feeBps": 10.0,
+    "slippageBps": 5.0,
+    "netSharpe": 0.3827
+  },
+  "walkForward": {
+    "windows": 4,
+    "positiveWindows": 4,
+    "avgOosSharpe": 0.3827
+  },
+  "customMetrics": {
+    "n_stocks": 30,
+    "total_samples": 33057,
+    "window_size": 60,
+    "folds": [
+      {
+        "fold": 1,
+        "accuracy": 0.5094406211399329,
+        "n_test": 5667,
+        "final_loss": 0.6755861146696682
+      },
+      {
+        "fold": 2,
+        "accuracy": 0.5053820363508029,
+        "n_test": 5667,
+        "final_loss": 0.6653921902179718
+      },
+      {
+        "fold": 3,
+        "accuracy": 0.5127933650961708,
+        "n_test": 5667,
+        "final_loss": 0.6742159883181255
+      },
+      {
+        "fold": 4,
+        "accuracy": 0.5532027527792482,
+        "n_test": 5667,
+        "final_loss": 0.673010143438975
+      }
+    ],
+    "model": "LSTM",
+    "hidden_size": 64,
+    "num_layers": 2
+  }
+}
